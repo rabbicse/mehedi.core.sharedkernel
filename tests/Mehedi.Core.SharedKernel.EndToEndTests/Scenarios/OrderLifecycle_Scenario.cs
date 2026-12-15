@@ -1,13 +1,13 @@
 #pragma warning disable CA2007
 using FluentAssertions;
-using MediatR;
+using Mehedi.Mediator;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Mehedi.Core.SharedKernel.EndToEndTests.Scenarios;
 
 /// <summary>
 /// End-to-end scenario: full DDD lifecycle from entity creation through domain event
-/// dispatch and handler side-effects, using an in-memory MediatR pipeline.
+/// dispatch and handler side-effects, using an in-memory Mehedi.Mediator pipeline.
 /// </summary>
 #pragma warning disable CA1515
 #pragma warning disable CA1707
@@ -94,21 +94,21 @@ public class OrderLifecycle_Scenario
 
     // ── Infrastructure helper ─────────────────────────────────────────────────
 
-    private static async Task DispatchEvents(Order order, IMediator mediator)
+    private static async Task DispatchEvents(Order order, IPublisher mediator)
     {
         foreach (var evt in order.DomainEvents)
             await mediator.Publish(evt);
         order.ClearDomainEvents();
     }
 
-    private (IMediator mediator, AuditLog log) BuildPipeline()
+    private (IPublisher mediator, AuditLog log) BuildPipeline()
     {
         var log = new AuditLog();
         var services = new ServiceCollection();
         services.AddSingleton(log);
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(GetType().Assembly));
+        services.AddMediator(GetType().Assembly);
         var sp = services.BuildServiceProvider();
-        return (sp.GetRequiredService<IMediator>(), log);
+        return (sp.GetRequiredService<IPublisher>(), log);
     }
 
     // ── Scenarios ─────────────────────────────────────────────────────────────

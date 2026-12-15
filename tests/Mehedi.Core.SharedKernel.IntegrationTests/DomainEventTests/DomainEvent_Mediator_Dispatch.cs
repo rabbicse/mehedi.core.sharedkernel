@@ -1,5 +1,5 @@
 using FluentAssertions;
-using MediatR;
+using Mehedi.Mediator;
 using Mehedi.Core.SharedKernel.IntegrationTests.Fixtures;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -8,25 +8,25 @@ namespace Mehedi.Core.SharedKernel.IntegrationTests.DomainEventTests;
 #pragma warning disable CA1515
 #pragma warning disable CA1707
 #pragma warning disable CA2007
-public class DomainEvent_MediatR_Dispatch
+public class DomainEvent_Mediator_Dispatch
 #pragma warning restore CA1707
 #pragma warning restore CA1515
 {
-    private readonly IMediator _mediator;
+    private readonly IPublisher _mediator;
     private readonly OrderPlacedHandler _placedHandler;
     private readonly OrderCancelledHandler _cancelledHandler;
 
-    public DomainEvent_MediatR_Dispatch()
+    public DomainEvent_Mediator_Dispatch()
     {
         _placedHandler = new OrderPlacedHandler();
         _cancelledHandler = new OrderCancelledHandler();
 
         var services = new ServiceCollection();
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(OrderPlacedEvent).Assembly));
+        services.AddMediator(typeof(OrderPlacedEvent).Assembly);
         services.AddSingleton<INotificationHandler<OrderPlacedEvent>>(_ => _placedHandler);
         services.AddSingleton<INotificationHandler<OrderCancelledEvent>>(_ => _cancelledHandler);
 
-        _mediator = services.BuildServiceProvider().GetRequiredService<IMediator>();
+        _mediator = services.BuildServiceProvider().GetRequiredService<IPublisher>();
     }
 
     [Fact]

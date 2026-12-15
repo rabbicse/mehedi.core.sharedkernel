@@ -111,7 +111,7 @@ public sealed class ProductRepository(AppDbContext db) : IProductRepository
 }
 ```
 
-### 6. Wire up events with MediatR
+### 6. Wire up events with Mehedi.Mediator
 
 ```csharp
 // Handler

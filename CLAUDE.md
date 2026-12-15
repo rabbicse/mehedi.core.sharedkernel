@@ -54,7 +54,7 @@ Test projects in `tests/` are multi-targeted (`net8.0;net10.0` via `Directory.Bu
 - `IAggregateRoot` — exposes `DomainEvents` / `ClearDomainEvents()`; aggregate roots implement this alongside `BaseEntity<TKey>`
 
 **Domain Events:**
-- `IDomainEvent` — extends MediatR's `INotification` (thin wrapper to avoid direct MediatR coupling in domain)
+- `IDomainEvent` — plain marker interface; no mediator dependency (v2.0)
 - `BaseDomainEvent` — abstract `record` with `string aggregateId`, `messageType`, and `OccurredOn` (UTC via `TimeProvider`)
 
 **Value Objects:**

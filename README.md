@@ -26,7 +26,7 @@ dotnet add package Mehedi.Core.SharedKernel.Net10
 | `BaseEntity<TKey>` | Abstract entity with typed key and domain event collection |
 | `IAggregateRoot` | Marks an aggregate root; exposes `DomainEvents` / `ClearDomainEvents` |
 | `BaseDomainEvent` | Abstract record for domain events; stores `MessageType`, `AggregateId` (string), `OccurredOn` |
-| `IDomainEvent` | Thin wrapper over MediatR `INotification` |
+| `IDomainEvent` | Plain marker interface for domain events (no mediator dependency) |
 | `ValueObject` | Abstract base with structural equality via `GetEqualityComponents()` |
 | `Enumerations` | Rich enum base class with `GetAll<T>()`, `FromValue<T>()`, `FromDisplayName<T>()` |
 | `ICommandRepository<T,TKey>` | Write-side repository contract with `CancellationToken` on all methods |

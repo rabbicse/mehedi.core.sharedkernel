@@ -1,4 +1,4 @@
-using MediatR;
+using Mehedi.Mediator;
 using Mehedi.Core.SharedKernel;
 using Microsoft.Extensions.DependencyInjection;
 using OrderManagement.Domain;
@@ -11,11 +11,11 @@ using SharedKernelEnums = Mehedi.Core.SharedKernel.Enumerations;
 // ── Bootstrap ─────────────────────────────────────────────────────────────────
 
 var services = new ServiceCollection();
-services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(OrderPlacedHandler).Assembly));
+services.AddMediator(typeof(OrderPlacedHandler).Assembly);
 services.AddSingleton<IOrderRepository, InMemoryOrderRepository>();
 
 var sp = services.BuildServiceProvider();
-var mediator = sp.GetRequiredService<IMediator>();
+var mediator = sp.GetRequiredService<IPublisher>();
 var repo     = sp.GetRequiredService<IOrderRepository>();
 
 // Helper: dispatch all pending domain events then clear them

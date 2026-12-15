@@ -1,4 +1,4 @@
-using MediatR;
+using Mehedi.Mediator;
 using OrderManagement.Domain.Events;
 
 namespace OrderManagement.Handlers;

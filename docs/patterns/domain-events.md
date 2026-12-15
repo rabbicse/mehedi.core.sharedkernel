@@ -9,7 +9,7 @@ sequenceDiagram
     participant App as Application Layer
     participant Agg as Aggregate
     participant DB as Database
-    participant Bus as MediatR
+    participant Bus as Mehedi.Mediator
     participant H as Event Handler
 
     App->>Agg: command (e.g., order.Cancel("out of stock"))
@@ -93,11 +93,10 @@ public sealed class OrderCancelledHandler(IEmailService email)
 }
 ```
 
-Register handlers with MediatR's DI scanning:
+Register handlers with Mehedi.Mediator's DI scanning:
 
 ```csharp
-services.AddMediatR(cfg =>
-    cfg.RegisterServicesFromAssembly(typeof(OrderCancelledHandler).Assembly));
+services.AddMediator(typeof(OrderCancelledHandler).Assembly);
 ```
 
 ## Event Properties

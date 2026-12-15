@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Mehedi.Mediator" />
   </ItemGroup>
 
   <ItemGroup>

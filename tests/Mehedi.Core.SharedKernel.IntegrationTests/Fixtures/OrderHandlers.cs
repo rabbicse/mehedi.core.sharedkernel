@@ -1,4 +1,4 @@
-using MediatR;
+using Mehedi.Mediator;
 
 namespace Mehedi.Core.SharedKernel.IntegrationTests.Fixtures;
 

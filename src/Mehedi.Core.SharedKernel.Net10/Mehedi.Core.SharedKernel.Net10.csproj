@@ -19,11 +19,6 @@
       <PackagePath>\</PackagePath>
     </None>
   </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="MediatR" />
-  </ItemGroup>
-
   <!-- Share source files from the sibling net8 project directory. -->
   <ItemGroup>
     <Compile Include="..\Mehedi.Core.SharedKernel\*.cs" />

@@ -74,9 +74,9 @@ Because `BaseDomainEvent` is a `record`, equality is structural — two `OrderPl
 
 ## IDomainEvent
 
-`public interface IDomainEvent : MediatR.INotification`
+`public interface IDomainEvent`
 
-Thin wrapper enabling domain events to flow through MediatR's `IPublisher.Publish(INotification)` pipeline without the domain assembly needing to reference MediatR directly (it is a transitive dependency).
+A plain marker interface. It has no dependency on any mediator or bus: publish events with the dispatcher you use, for example [Mehedi.Mediator](https://www.nuget.org/packages/Mehedi.Mediator), whose notifications need no marker interface.
 
 ---
 
