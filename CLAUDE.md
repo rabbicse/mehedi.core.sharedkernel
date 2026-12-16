@@ -4,9 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Mehedi.Core.SharedKernel** is a reusable NuGet package providing base classes and interfaces for Domain-Driven Design (DDD) in .NET. It publishes two packages to nuget.org on tag push:
-- `Mehedi.Core.SharedKernel` — targets **net8.0**
-- `Mehedi.Core.SharedKernel.Net10` — targets **net10.0** (includes net10-specific APIs)
+**Mehedi.Core.SharedKernel** is a reusable NuGet package providing base classes and interfaces for Domain-Driven Design (DDD) in .NET. It publishes **one multi-targeted package** (`Mehedi.Core.SharedKernel`, `net8.0;net10.0`) to nuget.org on tag push. The `.nupkg` contains `lib/net8.0` and `lib/net10.0`; NuGet selects the right build for the consumer. (The former `Mehedi.Core.SharedKernel.Net10` package is deprecated, as of v2.0.)
 
 The solution file is `Mehedi.Core.SharedKernel.slnx` (`.slnx` format, requires .NET 9+ SDK or VS 2022 17.10+).
 
@@ -32,19 +30,16 @@ dotnet test --filter "FullyQualifiedName~BaseDomainEvent_Test"
 dotnet test Mehedi.Core.SharedKernel.slnx --collect:"XPlat Code Coverage"
 ```
 
-### Pack NuGet packages locally
+### Pack NuGet package locally
 ```powershell
 dotnet pack src/Mehedi.Core.SharedKernel/Mehedi.Core.SharedKernel.csproj --configuration Release
-dotnet pack src/Mehedi.Core.SharedKernel.Net10/Mehedi.Core.SharedKernel.Net10.csproj --configuration Release
 ```
 
 ## Architecture
 
-Source lives in two projects under `src/`:
-- `src/Mehedi.Core.SharedKernel/` — all `.cs` files, builds for net8.0
-- `src/Mehedi.Core.SharedKernel.Net10/` — no `.cs` files; links source from the sibling directory via `<Compile Include="..\Mehedi.Core.SharedKernel\*.cs" />`, builds for net10.0
+Source lives in a single project, `src/Mehedi.Core.SharedKernel/`, which inherits `<TargetFrameworks>net8.0;net10.0</TargetFrameworks>` from `Directory.Build.props`. Use `#if NET9_0_OR_GREATER` (or `NET10_0_OR_GREATER`) for TFM-specific APIs.
 
-Test projects in `tests/` are multi-targeted (`net8.0;net10.0` via `Directory.Build.props`) and use conditional `<ProjectReference>` to reference the correct library project per TFM.
+Test projects in `tests/` are also multi-targeted and use a plain `<ProjectReference>` to the library; each TFM tests the matching build.
 
 ### Core Abstractions
 
@@ -84,14 +79,14 @@ Do not suppress warnings with `#pragma warning disable` in production code. In t
 
 ### Package Version
 
-Version defaults to `0.0.0-local` in both source projects. CI injects the real version via `-p:Version=$TAG` at pack time. To release:
+Version defaults to `0.0.0-local` in the source project. CI injects the real version via `-p:Version=$TAG` at pack time. To release:
 
 ```bash
-git tag v1.0.0 && git push --tags        # stable — Net8=1.0.0, Net10=2.0.0
-git tag v1.0.0-rc.1 && git push --tags   # pre-release
+git tag v2.1.0 && git push --tags        # stable → Mehedi.Core.SharedKernel 2.1.0
+git tag v2.2.0-rc.1 && git push --tags   # pre-release
 ```
 
-Net10 version = (tag major + 1).minor.patch. Do not manually set version numbers in `.csproj` files.
+Package version = tag version (without the `v`). NuGet already has versions up to 1.0.7 (tag v2.0.0 exists but never published: expired API key). Do not manually set version numbers in `.csproj` files.
 
 ### Central Package Management
 

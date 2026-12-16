@@ -1,7 +1,6 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Mehedi.Core.SharedKernel/Mehedi.Core.SharedKernel.csproj" />
-    <Project Path="src/Mehedi.Core.SharedKernel.Net10/Mehedi.Core.SharedKernel.Net10.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Mehedi.Core.SharedKernel.UnitTests/Mehedi.Core.SharedKernel.UnitTests.csproj" />

@@ -9,15 +9,13 @@ Published as two packages — one per target framework.
 
 ## Installation
 
-**.NET 8:**
 ```bash
 dotnet add package Mehedi.Core.SharedKernel
 ```
 
-**.NET 10:**
-```bash
-dotnet add package Mehedi.Core.SharedKernel.Net10
-```
+One package works for both .NET 8 and .NET 10 apps. It contains `lib/net8.0` and `lib/net10.0` builds, and NuGet picks the right one for your project (net8.0/net9.0 → net8.0 build, net10.0+ → net10.0 build).
+
+> `Mehedi.Core.SharedKernel.Net10` is deprecated. If you use it, switch to `Mehedi.Core.SharedKernel` ≥ 2.0.
 
 ## What's included
 
@@ -150,13 +148,7 @@ git tag v1.0.0 && git push --tags        # stable release
 git tag v1.0.0-rc.1 && git push --tags   # pre-release
 ```
 
-A single tag publishes **both** packages. The Net10 package version is always `(major+1).minor.patch`:
-
-| Tag | `Mehedi.Core.SharedKernel` | `Mehedi.Core.SharedKernel.Net10` |
-|-----|---------------------------|----------------------------------|
-| `v1.0.0` | 1.0.0 | 2.0.0 |
-| `v1.1.0` | 1.1.0 | 2.1.0 |
-| `v1.0.0-rc.1` | 1.0.0-rc.1 | 2.0.0-rc.1 |
+The tag version is the package version (`v2.1.0` → `Mehedi.Core.SharedKernel` 2.1.0). One package is published, containing both `net8.0` and `net10.0` builds.
 
 ## References
 
