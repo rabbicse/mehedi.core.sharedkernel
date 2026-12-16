@@ -62,6 +62,9 @@ jobs:
     # Skipped on plain branch pushes, PRs, and manual workflow_dispatch.
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # NuGet trusted publishing (OIDC): no stored API key to expire
 
     steps:
       - uses: actions/checkout@v4
@@ -102,9 +105,17 @@ jobs:
           path: ./artifacts/*
 
       # Pushing the .nupkg also pushes the matching .snupkg to the symbol server.
+      # Trusted publishing: exchanges the GitHub OIDC token for a short-lived NuGet API key.
+      # Needs a nuget.org trusted publishing policy for this repo + publish.yml.
+      - name: NuGet login (trusted publishing)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: rabbicse
+
       - name: Push to nuget.org
         run: |
           dotnet nuget push ./artifacts/*.nupkg \
-            --api-key ${{ secrets.NUGET_API_KEY }} \
+            --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
